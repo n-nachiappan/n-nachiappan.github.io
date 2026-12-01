@@ -28,6 +28,38 @@ Update the **Summary** below whenever we learn something durable — keep it sho
 
 ---
 
+## Writing standard (Dec 2026 rewrite)
+
+The whole guide was rewritten to one standard: about 80% of **ASD-STE100 Simplified Technical English** for sentence mechanics, plus the non-fiction parts of the **humanize-ai-writing** skill (github.com/cjc2238/humanize-ai-writing). Write every new or edited paragraph to this standard. `scripts/guide_lint.py style guide/<file>.html` measures it.
+
+**STE rules we follow (sentence mechanics win any conflict):**
+- **Sentence length.** Instructions (action items, "Try this", steps): 20 words or fewer. Descriptive sentences: 25 words or fewer. A table cell or a list fragment is not a sentence.
+- **One instruction per sentence.** Use the imperative ("Check your 2025 MAGI."). Put a condition first ("If you retire before 55, …").
+- **Active voice.** Name who does the action. Passive is allowed only when the actor is the law or is unknown ("Withdrawals are taxed as ordinary income"). Target: under 10% of sentences.
+- **Simple tenses.** Present, simple past, simple future. Avoid "would have been" chains.
+- **One topic per paragraph,** six sentences at most.
+- **One term per concept.** Use the glossary term and keep it: "traditional IRA" (not "pre-tax IRA" in one place and "deductible IRA" in the next), "taxable account" (not "brokerage" / "after-tax account" / "personal savings" interchangeably, except where the chapter title uses it), "full retirement age (FRA)", "MAGI".
+- **Simple words.** use (not utilize/leverage), start (not commence), before (not prior to), to (not in order to), if (not in the event that), about (not approximately), many (not numerous), help (not facilitate).
+- **No idioms, metaphors, or phrasal verbs where a plain verb exists.** "The tax torpedo" and "the IRMAA cliff" stay because they are named terms in the glossary; "ride the schedule", "pull ahead", "bite", "kick in" go.
+- **No contractions.** Write "do not", "it is".
+- **Keep articles** (a, an, the). Do not write telegraphic text.
+- **Lists for sequences and conditions.** Use a numbered list for steps that must happen in order.
+
+**What we skip from STE (the other ~20%):** the controlled dictionary. Technical names (IRMAA, provisional income, SEPP, QLAC, step-up in basis) stay, and so do ordinary words that the STE dictionary does not approve. We also keep the bold lead-in at the start of Details paragraphs (it is part of the chapter anatomy).
+
+**Humanize rules we follow (non-fiction subset):**
+- **Do not explain the point twice.** Cut a sentence that restates the paragraph or states the moral. Let the worked example carry it.
+- **Be specific.** Name the rule, the form, the year, the dollar figure, the source. Prefer "the 2025 MAGI on your 2027 IRMAA notice" to "your income a couple of years ago".
+- **Talk to the reader.** Second person. An honest aside is fine ("Most people do not need this.").
+- **Admit open trade-offs.** If the right answer depends on the reader, say what it depends on. Do not end on a tidy, inspirational close.
+- **Vary rhythm inside the STE limits.** Mix 6-word and 22-word sentences. Do not make every paragraph the same length.
+- **Surface pass, done last:** em dashes at most one per paragraph (use a period, a comma, a colon, or parentheses); no "delve / crucial / vital / key (as filler) / robust / navigate / leverage / landscape / moreover / furthermore / additionally / ultimately"; no "not just X, but Y"; no "It is important to note"; no setup-question-then-answer; no forced groups of three.
+- **What we skip from humanize:** its fiction advice (subplots, rendering emotion, moral ambiguity in characters).
+
+**Do not change in a rewrite:** any number, threshold, date, link, table, the block order of the chapter anatomy, or `.mono` / `.tablewrap` markup. `scripts/guide_lint.py snapshot` before and `compare` after will flag a lost number, link, or block.
+
+---
+
 ## File map
 
 | File | # | Title | Part |
@@ -146,5 +178,5 @@ Every chapter body follows this exact order. Edit the block you need; leave the 
 - **2026 plan-year** figures throughout; every page ends with the standard `.disclaimer` (educational, reconfirm current-year numbers, not personalized advice). Keep it when editing.
 - Numbers are US-formatted with `.mono`; tables always inside `.tablewrap`.
 - External links: `target="_blank" rel="noopener"`. Internal links: relative, no protocol.
-- Tone: second person, plain-language, one worked example per chapter minimum.
+- Tone: second person, plain language, one worked example per chapter minimum. Follow the *Writing standard* above.
 - Don't edit the legacy `.md` files or `files.zip` — HTML is canonical.
