@@ -10,7 +10,7 @@ Update the **Summary** below whenever we learn something durable — keep it sho
 - **Source of truth is the HTML, not the old Markdown.** The live guide is `intro.html`, `foundations1-3.html`, `chapter1-28.html`, `putting-it-together.html`, `appendix-*.html`, `glossary.html`, `index.html`. The `.md` files (`00_index.md`, `ch01-14.md`) are **stale legacy** — ignore/don't sync them.
 - **Every page shares one skeleton:** identical `<head>` (fonts + `style.css`), identical `.topbar`/`.topnav`, then `main` → `.eyebrow` → `h1` → content blocks → `.references` → `.pager`. To edit a chapter you only touch the middle. See *Chapter anatomy*.
 - **Four things live in exactly one place — edit there first, then reconcile inline quotes:**
-  - **2026 numbers/limits/thresholds → Appendix B** (`appendix-numbers.html`). Each row is chapter-tagged.
+  - **2027 numbers/limits/thresholds → Appendix B** (`appendix-numbers.html`). Each row is chapter-tagged.
   - **Ages / deadlines / clocks → Appendix A** (`appendix-ages.html`).
   - **Calculator control ↔ chapter mapping → Appendix F** (`appendix-calculator.html`, Part 4). "Model it" callouts must use the exact bold control names from App F.
   - Also: tax brackets → **App C**, per-account tax treatment → **App D**, IRS life tables → **App E**, **which investment goes in which account (asset location) → App G**, term definitions → **glossary.html**.
@@ -25,6 +25,38 @@ Update the **Summary** below whenever we learn something durable — keep it sho
 - **Strategic debt (Ch 18) was inserted after Home Equity (Ch 17)**, pushing every chapter from 18 onward up by one. Filenames did not change (slug rule). The insertion touched: each moved chapter's `.eyebrow` + `<title>`, every `.pager`, `index.html` `.ch-card .n`, the chapter-tag columns of App B / App D / App F, glossary `.see` links, and four bare prose "Chapter N" refs that lived outside anchors (glossary CCRC note, `passing-assets` summary, `rule-of-55` Model-it, `where-youll-live` taxes aside) — **those four are the ones a link-keyed script misses; grep for `Chapter \d+` outside `<a>` after any renumber.**
 - **Ch 18's numbers live in App B under "Borrowing against assets"** — SBLOC APR band, advance rates, minimum balance, maintenance-call cure period, the 15–35% debt-to-asset band. These are *market* figures, not statutory ones, and drift far faster than the IRS rows; the section header says so.
 - **Known, pre-existing drift:** twelve pages' `<meta name="description">` no longer matches their `index.html` `.ch-card .d` (the appendices, glossary, intro, capstone, `state-taxes`, `passing-assets`, `health-insurance-before-medicare`). Not introduced by the debt work — fix opportunistically, and keep new chapters in sync.
+
+---
+
+## Writing standard (Dec 2026 rewrite)
+
+The whole guide was rewritten to one standard: about 80% of **ASD-STE100 Simplified Technical English** for sentence mechanics, plus the non-fiction parts of the **humanize-ai-writing** skill (github.com/cjc2238/humanize-ai-writing). Write every new or edited paragraph to this standard. `scripts/guide_lint.py style guide/<file>.html` measures it.
+
+**STE rules we follow (sentence mechanics win any conflict):**
+- **Sentence length.** Instructions (action items, "Try this", steps): 20 words or fewer. Descriptive sentences: 25 words or fewer. A table cell or a list fragment is not a sentence.
+- **One instruction per sentence.** Use the imperative ("Check your 2025 MAGI."). Put a condition first ("If you retire before 55, …").
+- **Active voice.** Name who does the action. Passive is allowed only when the actor is the law or is unknown ("Withdrawals are taxed as ordinary income"). Target: under 10% of sentences.
+- **Simple tenses.** Present, simple past, simple future. Avoid "would have been" chains.
+- **One topic per paragraph,** six sentences at most.
+- **One term per concept.** Use the glossary term and keep it: "traditional IRA" (not "pre-tax IRA" in one place and "deductible IRA" in the next), "taxable account" (not "brokerage" / "after-tax account" / "personal savings" interchangeably, except where the chapter title uses it), "full retirement age (FRA)", "MAGI".
+- **Simple words.** use (not utilize/leverage), start (not commence), before (not prior to), to (not in order to), if (not in the event that), about (not approximately), many (not numerous), help (not facilitate).
+- **No idioms, metaphors, or phrasal verbs where a plain verb exists.** "The tax torpedo" and "the IRMAA cliff" stay because they are named terms in the glossary; "ride the schedule", "pull ahead", "bite", "kick in" go.
+- **No contractions.** Write "do not", "it is".
+- **Keep articles** (a, an, the). Do not write telegraphic text.
+- **Lists for sequences and conditions.** Use a numbered list for steps that must happen in order.
+
+**What we skip from STE (the other ~20%):** the controlled dictionary. Technical names (IRMAA, provisional income, SEPP, QLAC, step-up in basis) stay, and so do ordinary words that the STE dictionary does not approve. We also keep the bold lead-in at the start of Details paragraphs (it is part of the chapter anatomy).
+
+**Humanize rules we follow (non-fiction subset):**
+- **Do not explain the point twice.** Cut a sentence that restates the paragraph or states the moral. Let the worked example carry it.
+- **Be specific.** Name the rule, the form, the year, the dollar figure, the source. Prefer "the 2025 MAGI on your 2027 IRMAA notice" to "your income a couple of years ago".
+- **Talk to the reader.** Second person. An honest aside is fine ("Most people do not need this.").
+- **Admit open trade-offs.** If the right answer depends on the reader, say what it depends on. Do not end on a tidy, inspirational close.
+- **Vary rhythm inside the STE limits.** Mix 6-word and 22-word sentences. Do not make every paragraph the same length.
+- **Surface pass, done last:** em dashes at most one per paragraph (use a period, a comma, a colon, or parentheses); no "delve / crucial / vital / key (as filler) / robust / navigate / leverage / landscape / moreover / furthermore / additionally / ultimately"; no "not just X, but Y"; no "It is important to note"; no setup-question-then-answer; no forced groups of three.
+- **What we skip from humanize:** its fiction advice (subplots, rendering emotion, moral ambiguity in characters).
+
+**Do not change in a rewrite:** any number, threshold, date, link, table, the block order of the chapter anatomy, or `.mono` / `.tablewrap` markup. `scripts/guide_lint.py snapshot` before and `compare` after will flag a lost number, link, or block.
 
 ---
 
@@ -71,8 +103,8 @@ Update the **Summary** below whenever we learn something durable — keep it sho
 | `where-youll-live.html` | 31 | Where You'll Live: Aging in Place, Downsizing, CCRCs | V |
 | `handing-over-the-reins.html` | 32 | Handing Over the Reins: Directives, Simplification, Legacy | V |
 | `appendix-ages.html` | A | Key Ages & Deadlines | Reference |
-| `appendix-numbers.html` | B | Key Numbers (2026) | Reference |
-| `appendix-tax-tables.html` | C | Federal Tax Tables (2026) | Reference |
+| `appendix-numbers.html` | B | Key Numbers (2027) | Reference |
+| `appendix-tax-tables.html` | C | Federal Tax Tables (2027) | Reference |
 | `appendix-tax-treatment.html` | D | Tax Treatment by Account Type | Reference |
 | `appendix-life-tables.html` | E | Life Expectancy Tables (RMDs/SEPP) | Reference |
 | `appendix-calculator.html` | F | Using the Calculator | Reference |
@@ -120,7 +152,7 @@ Every chapter body follows this exact order. Edit the block you need; leave the 
 
 ## Common edit playbooks
 
-**Change a 2026 number (limit/threshold):**
+**Change a 2027 number (limit/threshold):**
 1. Edit the row in `appendix-numbers.html` (App B).
 2. `grep` the old figure across `chapter*.html` + `foundations*.html` for inline quotes; update each.
 3. Re-check any `.example` worked calc that *computes on* the number (totals, percentages).
@@ -143,8 +175,8 @@ Every chapter body follows this exact order. Edit the block you need; leave the 
 
 ## Conventions & guardrails
 
-- **2026 plan-year** figures throughout; every page ends with the standard `.disclaimer` (educational, reconfirm current-year numbers, not personalized advice). Keep it when editing.
+- **2027 plan-year** figures throughout. Exceptions: the HECM lending limit stays at the 2026 value until HUD publishes 2027, and App F describes the calculator, which still runs on 2026 figures. Every page ends with the standard `.disclaimer` (educational, confirm current-year numbers, not personal advice). Keep it when editing.
 - Numbers are US-formatted with `.mono`; tables always inside `.tablewrap`.
 - External links: `target="_blank" rel="noopener"`. Internal links: relative, no protocol.
-- Tone: second person, plain-language, one worked example per chapter minimum.
+- Tone: second person, plain language, one worked example per chapter minimum. Follow the *Writing standard* above.
 - Don't edit the legacy `.md` files or `files.zip` — HTML is canonical.

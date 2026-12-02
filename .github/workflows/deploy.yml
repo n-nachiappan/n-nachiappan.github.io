@@ -24,7 +24,7 @@ concurrency:
 jobs:
   test:
     name: Validate model
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: Playwright 1.60 has no ubuntu-26.04 support yet
     steps:
       - uses: actions/checkout@v4
 
