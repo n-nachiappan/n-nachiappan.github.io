@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Retirement Drawdown — Target-Income Planner</title>
+<title>Financial Freedom — When Can Work Become Optional?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -268,9 +268,9 @@ canvas{max-width:100%;}
   <!-- MASTHEAD -->
   <div class="masthead">
     <div>
-      <div class="kicker">An Interactive Retirement Model</div>
-      <h1 class="title">The Retirement <em>Drawdown</em></h1>
-      <p class="dek">Will your savings last through retirement? Answer a few plain questions — one at a time — about the income you want, when you'd like to retire and what you've saved. The model then projects every year ahead: it funds your target income from a sensible waterfall of accounts, Social Security and savings, net of taxes, Medicare and medical costs — and ends with a clear readiness verdict and what to change if you fall short.</p>
+      <div class="kicker">An Interactive Financial-Freedom Model</div>
+      <h1 class="title">Financial <em>Freedom</em></h1>
+      <p class="dek">When can work become optional? Your freedom date is the year your savings, Social Security and other income can pay for the life you want — whether you then stop, slow down or switch careers. Answer a few plain questions, one at a time, about the income you want, the age you're aiming for and what you've saved. The model then projects every year ahead: it funds your target income from a sensible waterfall of accounts, Social Security and savings, net of taxes, Medicare and medical costs — and ends with a clear verdict on your target date and what to change to bring it closer.</p>
       <p class="dek" style="font-style:normal;font-size:13.5px;margin-top:8px;">No sign-up, no jargon to start. It takes about two minutes, and you can refine any assumption afterward.</p>
       <div class="byline">By <a href="https://www.linkedin.com/in/nachiappan/" target="_blank" rel="noopener">Nachiappan</a> in collaboration with Claude · A hypothetical, educational model — not financial advice.</div>
       <div style="margin-top:14px;display:flex;gap:22px;flex-wrap:wrap;"><a class="how-link" href="guide/appendix-calculator.html">🧭 How to use this calculator</a><a class="how-link" href="guide/index.html">📚 Read the field guide</a><a class="how-link" href="https://nachi.short.gy/retirement_presentation" target="_blank" rel="noopener">📊 View the slides</a><a class="how-link" href="how_the_model_works.html" target="_blank" rel="noopener">📖 How the model works</a></div>
@@ -287,7 +287,7 @@ canvas{max-width:100%;}
     </div>
     <ol class="wiz-steps" id="wizBar">
       <li data-go="1" class="on"><span class="wiz-dot">1</span><span class="wiz-lab">Income</span></li>
-      <li data-go="2"><span class="wiz-dot">2</span><span class="wiz-lab">Retire age</span></li>
+      <li data-go="2"><span class="wiz-dot">2</span><span class="wiz-lab">Freedom date</span></li>
       <li data-go="3"><span class="wiz-dot">3</span><span class="wiz-lab">About you</span></li>
       <li data-go="4"><span class="wiz-dot">4</span><span class="wiz-lab">Savings</span></li>
       <li data-go="5"><span class="wiz-dot">5</span><span class="wiz-lab">Other income</span></li>
@@ -298,7 +298,7 @@ canvas{max-width:100%;}
     <!-- STEP 1 — target income -->
     <section class="step on" data-step="1">
       <div class="step-kicker">Step 1 of 7 · The goal</div>
-      <h2 class="step-q">How much yearly income do you want in retirement?</h2>
+      <h2 class="step-q">How much yearly income do you want to live on once work is optional?</h2>
       <p class="step-help">Think in today's dollars — what you'd want to spend each year <b>after</b> federal tax, Medicare and health premiums. Don't overthink it; you can change it anytime.</p>
       <div class="field step-field"><label>Target annual income</label>
         <div class="inwrap"><span class="pre">$</span><input type="text" inputmode="numeric" class="money" id="target" placeholder="90,000"></div>
@@ -310,9 +310,9 @@ canvas{max-width:100%;}
     <!-- STEP 2 — retirement age -->
     <section class="step" data-step="2">
       <div class="step-kicker">Step 2 of 7 · Timing</div>
-      <h2 class="step-q">At what age do you want to retire?</h2>
-      <p class="step-help">The age you stop working and begin drawing from savings. If it's your current age, we check whether you can retire <b>today</b>; if it's later, we work out how much more to save.</p>
-      <div class="field step-field"><label>Retirement age</label>
+      <h2 class="step-q">At what age do you want work to become optional?</h2>
+      <p class="step-help">Your target freedom date — the age you could stop working, or keep working only by choice, and begin drawing from savings. If it's your current age, we check whether you're free <b>today</b>; if it's later, we work out how much more to save to get there.</p>
+      <div class="field step-field"><label>Freedom date (your age)</label>
         <input type="number" id="rage" placeholder="60" min="40" max="80">
         <div class="hint" id="rageHint">Retiring now.</div>
       </div>
@@ -369,7 +369,7 @@ canvas{max-width:100%;}
     <!-- STEP 5 — other income -->
     <section class="step" data-step="5">
       <div class="step-kicker">Step 5 of 7 · Other income</div>
-      <h2 class="step-q">Any other income in retirement?</h2>
+      <h2 class="step-q">Any other income after that date?</h2>
       <p class="step-help">Pensions, annuities, rental or part-time income, dividends — anything beyond Social Security and your accounts. Skip this step if you have none. Split out the portion that is qualified dividends or long-term capital gains (taxed at preferential rates).</p>
       <div class="grid g2 step-field">
         <div class="field"><label>Other taxable income (per year)</label>
@@ -2020,7 +2020,7 @@ function run(){
   })();
   $('spouseSS').style.display = st.married? 'block':'none';
   $('spouseHorizon').style.display = st.married? 'block':'none';
-  $('rageHint').textContent = (st.retireAge<=st.ageNow? 'Retiring now — assessing readiness today.' : ('Retiring in '+(st.retireAge-st.ageNow)+' year'+(st.retireAge-st.ageNow>1?'s':'')+'.'))
+  $('rageHint').textContent = (st.retireAge<=st.ageNow? 'Free now — checking whether your savings can pay for your life today.' : ('Your freedom date is '+(st.retireAge-st.ageNow)+' year'+(st.retireAge-st.ageNow>1?'s':'')+' away.'))
     + (st.married? ' Both spouses are assumed to retire the same year (spouse at '+(st.sageNow + (st.retireAge-st.ageNow))+'); one spouse working on while the other is retired isn\'t modeled.' : '');
   $('healthPanel').style.opacity = 1;
 
@@ -2107,7 +2107,7 @@ function run(){
   let cls, badge, title, body, stats=[];
   const future = st.retireAge>st.ageNow;
 
-  if(ratio>=1.0 || depAge===null){ cls='green'; badge='Retirement ready'; }
+  if(ratio>=1.0 || depAge===null){ cls='green'; badge='Freedom ready'; }
   else if(ratio>=0.90 || (depAge!=null && depAge >= st.endAge - Math.ceil(horizon*0.1))){ cls='yellow'; badge='Reduced income'; }
   else { cls='red'; badge='Shortfall'; }
 
@@ -2135,7 +2135,7 @@ function run(){
     const gap = reqAtRet - haveAtRet;
     const N=yearsToRet, r=st.ret;
     if(!(gap>1) || !isFinite(reqAtRet)){
-      cls='green'; badge='On track'; title='On track to retire at '+st.retireAge;
+      cls='green'; badge='On track'; title='On track for work to be optional at '+st.retireAge;
       body = `Your current balances, grown at ${pct(st.ret*100)} for ${N} years, are projected to reach about <b>${fmt(haveAtRet)}</b> — enough to fund <b>${fmt(st.target)}/yr</b> through age ${planEnd} with no additional saving required.`;
       stats=[{n:fmt(reqAtRet),l:'Nest egg needed at '+st.retireAge},{n:fmt(haveAtRet),l:'Projected, no new saving'},{n:'$0',l:'Extra saving needed / yr'}];
       renderSavingsPlan(null);
@@ -2151,9 +2151,9 @@ function run(){
       const hhSalary = st.salary + (st.married ? st.sSalary : 0);
       // Feasibility: green if the required saving fits inside 2027 tax-advantaged limits;
       // yellow if it also needs taxable saving; red if it exceeds ~60% of household salary.
-      if(hhSalary>0 && annual > 0.60*hhSalary){ cls='red'; badge='Very aggressive'; title='A steep savings rate to retire at '+st.retireAge; }
+      if(hhSalary>0 && annual > 0.60*hhSalary){ cls='red'; badge='Very aggressive'; title='A steep savings rate to be free at '+st.retireAge; }
       else if(annual > plan.taxAdvCap){ cls='yellow'; badge='Reachable — needs taxable too'; title='Reachable, but beyond 401(k)/IRA limits'; }
-      else { cls='green'; badge='Achievable plan'; title='A clear path to retiring at '+st.retireAge; }
+      else { cls='green'; badge='Achievable plan'; title='A clear path to freedom at '+st.retireAge; }
       body = `To fund <b>${fmt(st.target)}/yr</b> from age ${st.retireAge} you need about <b>${fmt(reqAtRet)}</b> saved by then. Current balances grow to roughly <b>${fmt(haveAtRet)}</b> on their own, leaving a <b>${fmt(gap)}</b> gap — closed by saving about <b>${fmt(annual)}/yr</b> for ${N} years. The breakdown is below.`;
       stats=[{n:fmt(annual),l:'Extra saving needed / yr'},{n:fmt(reqAtRet),l:'Nest egg needed at '+st.retireAge},{n:fmt(haveAtRet),l:'Projected, no new saving'}];
       renderSavingsPlan({reqAtRet,haveAtRet,gap,annual,N,plan,st});
@@ -2263,7 +2263,7 @@ function renderSavingsPlan(d){
   el.innerHTML=`
     <div class="sp-head">Your savings plan to retire at ${st.retireAge}</div>
     <table class="sp-table"><tbody>
-      <tr><td>Nest egg needed at retirement</td><td class="sp-num">${fmt(reqAtRet)}</td></tr>
+      <tr><td>Nest egg needed at your freedom date</td><td class="sp-num">${fmt(reqAtRet)}</td></tr>
       <tr><td>Projected balance with no new saving</td><td class="sp-num">${fmt(haveAtRet)}</td></tr>
       <tr class="sp-gap"><td>Shortfall to close</td><td class="sp-num">${fmt(gap)}</td></tr>
       <tr class="sp-total"><td>Save this much each year, for ${N} years</td><td class="sp-num">${fmt(annual)}/yr</td></tr>
@@ -2295,7 +2295,7 @@ function renderTab1(st,rows){
   const endBal=rows[rows.length-1];
   const endTot=endBal.endPretax+endBal.endRoth+endBal.endSav+(endBal.endHsa||0);
   $('cards1').innerHTML =
-    card('Portfolio at retirement', fmt(totalStart), 'age '+st.retireAge, 'green')+
+    card('Portfolio at freedom date', fmt(totalStart), 'age '+st.retireAge, 'green')+
     card('Yr-1 retirement draw', fmt(first.wRet), first.note?('rule '+first.note):'flexible', 'brass')+
     card('Yr-1 savings draw', fmt(first.wSav), 'taxable top-up', 'blue')+
     card('Balance at age '+planEnd, fmt(endTot),'', endTot>1?'green':'red');

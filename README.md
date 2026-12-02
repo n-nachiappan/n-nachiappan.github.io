@@ -1,4 +1,4 @@
-# The Retirement Drawdown
+# Financial Freedom (formerly The Retirement Drawdown)
 
 An interactive, single-file retirement drawdown planner. The published site is two static HTML files:
 
