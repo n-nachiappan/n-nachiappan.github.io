@@ -766,28 +766,28 @@ canvas{max-width:100%;}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 /* ============================ DATA TABLES ============================ */
-const NOW = 2026;
+const NOW = 2027;
 
-// 2025 federal ordinary-income brackets (used as the base schedule; indexed by inflation each year)
+// 2027 federal ordinary-income brackets, IRS Rev. Proc. 2026-35 (the base schedule; indexed by inflation each year)
 const ORD = {
-  single:[[0,.10],[11925,.12],[48475,.22],[103350,.24],[197300,.32],[250525,.35],[626350,.37]],
-  mfj:   [[0,.10],[23850,.12],[96950,.22],[206700,.24],[394600,.32],[501050,.35],[751600,.37]]
+  single:[[0,.10],[12800,.12],[52025,.22],[109125,.24],[208325,.32],[264550,.35],[661375,.37]],
+  mfj:   [[0,.10],[25600,.12],[104050,.22],[218250,.24],[416650,.32],[529100,.35],[793650,.37]]
 };
-const STDDED = {single:15750, mfj:31500};
-const ADD65  = {single:2000, mfj:1600}; // additional standard deduction per person 65+
-// 2025 long-term capital-gains brackets (taxable-income thresholds)
+const STDDED = {single:16600, mfj:33200};
+const ADD65  = {single:2100, mfj:1700}; // additional standard deduction per person 65+
+// 2027 long-term capital-gains brackets (taxable-income thresholds)
 const LTCG = {
-  single:[[0,0],[48350,.15],[533400,.20]],
-  mfj:   [[0,0],[96700,.15],[600050,.20]]
+  single:[[0,0],[51050,.15],[563200,.20]],
+  mfj:   [[0,0],[102100,.15],[633600,.20]]
 };
 const NIIT_THRESH = {single:200000, mfj:250000};
 const NIIT_RATE = .038;
 
 // Inheritance / estate (after the last surviving spouse). Federal estate-tax exemption: OBBBA set it to $15M per
-// person beginning 2026, inflation-indexed; a couple gets ~2x via portability. Excess is taxed at the top 40% rate.
+// person beginning 2026, inflation-indexed ($15.48M in 2027); a couple gets ~2x via portability. Excess is taxed at the top 40% rate.
 // Heirs assumed in the 22% ordinary bracket on inherited pre-tax (10-year rule) and HSA (immediately taxable);
 // Roth is tax-free and taxable brokerage gets a stepped-up basis (no capital-gains tax).
-const ESTATE_EXEMPTION = 15000000, ESTATE_RATE = 0.40, HEIR_BRACKET = 0.22;
+const ESTATE_EXEMPTION = 15480000, ESTATE_RATE = 0.40, HEIR_BRACKET = 0.22;
 
 // California FTB 2025 brackets (income earned 2025); mfj thresholds = 2x single. SS is NOT taxed by CA;
 // capital gains are taxed as ordinary income. Top adds a 1% Mental Health surcharge over $1,000,000.
@@ -881,16 +881,16 @@ function retExclPP(state, age){
 }
 
 
-// 2026 Medicare (per person, monthly)
-const PARTB_BASE = 202.90, PARTD_BASE = 34.50;
+// 2027 Medicare (per person, monthly): Part B standard premium; Part D = average plan premium (~$36)
+const PARTB_BASE = 209.40, PARTD_BASE = 36.00;
 // IRMAA: [magi upper bound (single), partB surcharge, partD surcharge]; mfj thresholds = 2x single (except top frozen)
 const IRMAA_SINGLE = [
-  [109000, 0,      0],
-  [137000, 81.20,  14.50],
-  [171000, 202.90, 37.50],
-  [205000, 324.60, 60.40],
-  [500000, 446.30, 83.30],
-  [Infinity, 487.00, 91.00]
+  [112000, 0,      0],
+  [141000, 83.70,  15.40],
+  [177000, 209.40, 39.70],
+  [212000, 335.00, 64.00],
+  [500000, 460.60, 88.30],
+  [Infinity, 502.40, 96.40]
 ];
 const IRMAA_MFJ_TOP = 750000; // top single threshold 500k -> mfj 750k (frozen, not 2x)
 
@@ -902,14 +902,14 @@ function rmdStartAge(birthYear){ return birthYear<=1950?72 : birthYear<=1959?73 
 const SLE = {40:45.7,41:44.8,42:43.8,43:42.9,44:41.9,45:41.0,46:40.0,47:39.0,48:38.1,49:37.1,50:36.2,51:35.3,52:34.3,53:33.4,54:32.5};
 
 // SS wage base (max taxable earnings) anchors
-const WBASE = {1986:42000,1987:43800,1988:45000,1989:48000,1990:51300,1991:53400,1992:55500,1993:57600,1994:60600,1995:61200,1996:62700,1997:65400,1998:68400,1999:72600,2000:76200,2001:80400,2002:84900,2003:87000,2004:87900,2005:90000,2006:94200,2007:97500,2008:102000,2009:106800,2010:106800,2011:106800,2012:110100,2013:113700,2014:117000,2015:118500,2016:118500,2017:127200,2018:128400,2019:132900,2020:137700,2021:142800,2022:147000,2023:160200,2024:168600,2025:176100,2026:184500};
+const WBASE = {1986:42000,1987:43800,1988:45000,1989:48000,1990:51300,1991:53400,1992:55500,1993:57600,1994:60600,1995:61200,1996:62700,1997:65400,1998:68400,1999:72600,2000:76200,2001:80400,2002:84900,2003:87000,2004:87900,2005:90000,2006:94200,2007:97500,2008:102000,2009:106800,2010:106800,2011:106800,2012:110100,2013:113700,2014:117000,2015:118500,2016:118500,2017:127200,2018:128400,2019:132900,2020:137700,2021:142800,2022:147000,2023:160200,2024:168600,2025:176100,2026:184500,2027:192300};
 // Average Wage Index anchors
-const AWI = {1986:17321.82,1987:18426.51,1988:19334.04,1989:20099.55,1990:21027.98,1991:21811.60,1992:22935.42,1993:23132.67,1994:23753.53,1995:24705.66,1996:25913.90,1997:27426.00,1998:28861.44,1999:30469.84,2000:32154.82,2001:32921.92,2002:33252.09,2003:34064.95,2004:35648.55,2005:36952.94,2006:38651.41,2007:40405.48,2008:41334.97,2009:40711.61,2010:41673.83,2011:42979.61,2012:44321.67,2013:44888.16,2014:46481.52,2015:48098.63,2016:48642.15,2017:50321.89,2018:52145.80,2019:54099.99,2020:55628.60,2021:60575.07,2022:63795.13,2023:66621.80,2024:69846.57};
-// 2026 PIA bend points (eligibility year)
-const BEND1=1286, BEND2=7749;
+const AWI = {1986:17321.82,1987:18426.51,1988:19334.04,1989:20099.55,1990:21027.98,1991:21811.60,1992:22935.42,1993:23132.67,1994:23753.53,1995:24705.66,1996:25913.90,1997:27426.00,1998:28861.44,1999:30469.84,2000:32154.82,2001:32921.92,2002:33252.09,2003:34064.95,2004:35648.55,2005:36952.94,2006:38651.41,2007:40405.48,2008:41334.97,2009:40711.61,2010:41673.83,2011:42979.61,2012:44321.67,2013:44888.16,2014:46481.52,2015:48098.63,2016:48642.15,2017:50321.89,2018:52145.80,2019:54099.99,2020:55628.60,2021:60575.07,2022:63795.13,2023:66621.80,2024:69846.57,2025:72800.33};
+// 2027 PIA bend points (eligibility year)
+const BEND1=1340, BEND2=8077;
 // ACA federal default age-rating curve (factor relative to age 21)
 const ACA_CURVE = [[21,1.000],[30,1.135],[40,1.278],[45,1.444],[50,1.786],[55,2.230],[60,2.714],[63,2.952],[64,3.000]];
-const ACA_BASE_ANNUAL = 6000; // factor 1.0 => age 64 (3.0x) ≈ $18,000/yr; 60+ avg ≈ $1,448/mo (MoneyGeek 2026)
+const ACA_BASE_ANNUAL = 6600; // factor 1.0 => age 64 (3.0x) ≈ $19,800/yr; age 60 ≈ $17,900/yr (2027 est.: KFF 2026 avg $15,914 +13% benchmark rise)
 
 /* ============================ HELPERS ============================ */
 const $ = id => document.getElementById(id);
@@ -932,12 +932,12 @@ function interp(anchors, x){ // anchors: array [[k,v]...] sorted; or object
   for(let i=0;i<arr.length-1;i++){ if(x>=arr[i][0]&&x<=arr[i+1][0]){ const t=(x-arr[i][0])/(arr[i+1][0]-arr[i][0]); return arr[i][1]+t*(arr[i+1][1]-arr[i][1]); } }
   return arr[arr.length-1][1];
 }
-const wageBase = y => interp(WBASE, Math.min(y,2026));
-const awi = y => interp(AWI, Math.min(y,2024));
+const wageBase = y => interp(WBASE, Math.min(y,2027));
+const awi = y => interp(AWI, Math.min(y,2025));
 // The published AWI / wage-base tables end here; beyond them, project forward at the nominal wage trend (nwg) the
 // caller supplies, instead of freezing at the last value. nwg = (1+inflation)(1+real-wage-growth)-1. This is what
 // keeps the Social Security benefit in today's dollars and invariant to the inflation assumption (see computePIA).
-const AWI_LAST=2024, WBASE_LAST=2026;
+const AWI_LAST=2025, WBASE_LAST=2027;
 const awiAt   = (y,nwg) => y<=AWI_LAST   ? awi(y)      : AWI[AWI_LAST]    * Math.pow(1+nwg, y-AWI_LAST);
 const wbaseAt = (y,nwg) => y<=WBASE_LAST ? wageBase(y) : WBASE[WBASE_LAST]* Math.pow(1+nwg, y-WBASE_LAST);
 const acaFactor = a => interp(ACA_CURVE, Math.max(21,Math.min(64,a)));
@@ -1034,18 +1034,18 @@ function buildWages(salaryNow, ageNow, retireAge, infl, careerStart, wageGrow){
   return rows;
 }
 function computePIA(wages, ageNow, infl, wageGrow){
-  // PIA in TODAY'S (2026) dollars, invariant to the inflation assumption:
-  //   1. index every working year's earnings to TODAY's wage level via AWI (projected past 2024 at the wage trend),
+  // PIA in TODAY'S (2027) dollars, invariant to the inflation assumption:
+  //   1. index every working year's earnings to TODAY's wage level via AWI (projected past 2025 at the wage trend),
   //      so a wage-tracking career indexes to a flat today's-dollar amount and the inflation component cancels;
-  //   2. AIME = average of the top 35 indexed years / 420 months; PIA from the 2026 bend points — a today's-dollar PIA;
+  //   2. AIME = average of the top 35 indexed years / 420 months; PIA from the 2027 bend points — a today's-dollar PIA;
   //   3. apply the real-wage-growth uplift (1+g)^(years to the worker's age-62 eligibility): future retirees earn a
   //      higher real benefit (their wage base & bend points rise in real terms), past cohorts a slightly lower one.
-  // For the 2026 eligibility cohort the uplift exponent is 0, so this is the plain today's-dollar PIA.
+  // For the 2027 eligibility cohort the uplift exponent is 0, so this is the plain today's-dollar PIA.
   const g = wageGrow||0, nwg = (1+(infl||0))*(1+g)-1;
   const birthYear = NOW - ageNow;
   const awiNow = awiAt(NOW, nwg);                  // index target: today's wage level → today's dollars
   let indexed = wages.map(w=> w.earn * awiNow/awiAt(w.year, nwg)).sort((a,b)=>b-a).slice(0,35);
-  const aime = indexed.reduce((s,x)=>s+x,0)/420;  // monthly, in today's (2026) dollars
+  const aime = indexed.reduce((s,x)=>s+x,0)/420;  // monthly, in today's (2027) dollars
   const pia0 = 0.9*Math.min(aime,BEND1) + 0.32*Math.max(0,Math.min(aime,BEND2)-BEND1) + 0.15*Math.max(0,aime-BEND2);
   const piaFull = pia0 * Math.pow(1+g, (birthYear+62) - NOW); // real-wage-growth uplift to the age-62 eligibility year
   // Insured status: a retirement benefit needs 40 credits ≈ 10 years of covered work. Below that, the worker's OWN
@@ -1485,7 +1485,7 @@ function solveYear(st, S){
   // optional smoothing: cap ordinary draw so MAGI stays under the lower of the first IRMAA cliff and the top of the 24% bracket
   let ordCap = Infinity;
   if(st.smooth){
-    const irmaaT1 = (status==='mfj'?218000:109000)*ordInfl;
+    const irmaaT1 = (status==='mfj'?224000:112000)*ordInfl;
     const br24top = ORD[status][4][0]*ordInfl; // start of 32% bracket = top of 24%
     const ceiling = Math.min(irmaaT1, br24top);
     if(evalOrd(ordPool,0,0).magi > ceiling){
@@ -2149,7 +2149,7 @@ function run(){
       stressBal = {pretax:balAtRet.pretax*kS, roth:balAtRet.roth*kS, savPrin:balAtRet.savPrin*kS, savGain:balAtRet.savGain*kS, hsa:balAtRet.hsa*kS};
       stressNote = 'assumes the savings plan is followed, reaching '+st.retireAge+' with '+fmt(reqAtRet)+'; volatility applied to the drawdown years';
       const hhSalary = st.salary + (st.married ? st.sSalary : 0);
-      // Feasibility: green if the required saving fits inside 2026 tax-advantaged limits;
+      // Feasibility: green if the required saving fits inside 2027 tax-advantaged limits;
       // yellow if it also needs taxable saving; red if it exceeds ~60% of household salary.
       if(hhSalary>0 && annual > 0.60*hhSalary){ cls='red'; badge='Very aggressive'; title='A steep savings rate to retire at '+st.retireAge; }
       else if(annual > plan.taxAdvCap){ cls='yellow'; badge='Reachable — needs taxable too'; title='Reachable, but beyond 401(k)/IRA limits'; }
@@ -2268,14 +2268,14 @@ function renderSavingsPlan(d){
       <tr class="sp-gap"><td>Shortfall to close</td><td class="sp-num">${fmt(gap)}</td></tr>
       <tr class="sp-total"><td>Save this much each year, for ${N} years</td><td class="sp-num">${fmt(annual)}/yr</td></tr>
     </tbody></table>
-    <div class="sp-sub">Where to put it — retirement accounts first, to their 2026 caps, then personal savings:</div>
-    <table class="sp-table"><thead><tr><th>Account</th><th>Annual saving</th><th>2026 limit</th><th></th></tr></thead><tbody>${allocHTML}</tbody></table>
-    <div class="sp-note">The shortfall is closed with a level annual contribution growing at your ${pct(st.ret*100)} expected return. Tax-advantaged retirement accounts (401(k), then IRA) are filled to their 2026 limits first; anything beyond that goes to a taxable brokerage as personal savings. Saving more in the early years does more work than this level figure implies.</div>`;
+    <div class="sp-sub">Where to put it — retirement accounts first, to their 2027 caps, then personal savings:</div>
+    <table class="sp-table"><thead><tr><th>Account</th><th>Annual saving</th><th>2027 limit</th><th></th></tr></thead><tbody>${allocHTML}</tbody></table>
+    <div class="sp-note">The shortfall is closed with a level annual contribution growing at your ${pct(st.ret*100)} expected return. Tax-advantaged retirement accounts (401(k), then IRA) are filled to their 2027 limits first; anything beyond that goes to a taxable brokerage as personal savings. Saving more in the early years does more work than this level figure implies.</div>`;
 }
 
 function capContrib(annual, st){
   const age=st.ageNow; // catch-up eligibility based on current age
-  function lim401(ag){ let l=24500; if(ag>=60&&ag<=63) l+=11250; else if(ag>=50) l+=8000; return l; }
+  function lim401(ag){ let l=25500; if(ag>=60&&ag<=63) l+=11750; else if(ag>=50) l+=8500; return l; }
   function limIRA(ag){ return 7500 + (ag>=50?1100:0); }
   const ppl = st.married?2:1;
   const max401 = lim401(age)*ppl, maxIRA=limIRA(age)*ppl;
@@ -2329,7 +2329,7 @@ function renderTab1(st,rows){
         `<tr><td>Roth</td><td class="sp-num">${fmt(est.roth)}</td><td>Tax-free (emptied within 10 years, no income tax)</td></tr>`+
         `<tr><td>Taxable brokerage</td><td class="sp-num">${fmt(est.sav)}</td><td>Stepped-up cost basis at death → no capital-gains tax</td></tr>`+
       `</tbody></table>`+
-      `<div class="sp-note">Federal estate tax applies only above the ${fmt(est.exemption)} exemption${est.persons>1?' (two exemptions, assuming portability of the first spouse\u2019s)':''}, inflation-indexed from the 2026 $15M/person level and taxed at 40%. Income tax assumes heirs are in the 22% bracket; state estate/inheritance taxes and the income-tax-on-estate-tax (IRD) deduction are not modeled.</div>`;
+      `<div class="sp-note">Federal estate tax applies only above the ${fmt(est.exemption)} exemption${est.persons>1?' (two exemptions, assuming portability of the first spouse\u2019s)':''}, inflation-indexed from the 2027 $15.48M/person level and taxed at 40%. Income tax assumes heirs are in the 22% bracket; state estate/inheritance taxes and the income-tax-on-estate-tax (IRD) deduction are not modeled.</div>`;
   } else { eb.style.display='none'; }
   // table
   const showHSA = hasHSA;
@@ -2558,17 +2558,17 @@ function renderMethod(st){
   <p><b>Roth conversions.</b> An optional <b>"fill the bracket"</b> conversion does the opposite in low-income years: after funding the year's target, it converts pre-tax &rarr; Roth up to the top of a chosen bracket (12%, 22% or 24%), paying the conversion tax from taxable savings so spending stays on target. This deliberately pays tax now at a known low rate to shrink future Required Minimum Distributions and build a Roth balance that later withdraws tax-free and never counts toward MAGI or IRMAA. Conversions are paused during an active 72(t) SEPP period (extra distributions would bust the plan) and resume once it ends; the amount converted each year appears in the Income &amp; tax ledger.</p>
   <p><b>Tax-strategy optimization.</b> Rather than defaulting both controls off, the model runs all eight combinations of bracket/IRMAA smoothing (off/on) and Roth-conversion bracket (off, 12%, 22%, 24%) and selects the one with the smallest <b>total tax footprint in today's dollars</b> — lifetime federal &amp; state income tax, the IRMAA surcharge portion of Medicare, and the income/estate tax your heirs would owe at the final death, each year deflated back to present value. Because a Roth conversion costs tax now but shrinks future RMD-driven income, IRMAA and the heirs' bill, only the full footprint reveals which combination is genuinely cheaper; a shortfall guard is applied first, so a strategy is never chosen if it would make the plan deplete earlier. The winning combination is used as the default and named in the verdict banner with its dollar advantage over doing nothing; override either control under Advanced and the banner shows the trade-off.</p>
   <p>${st.married?`<b>Planning horizon &amp; survivor scenario.</b> Each spouse is projected to live to their own <b>plan-to age</b>, defaulting to the life-table life expectancy for their age and sex (you: ${st.endAge}, spouse: ${st.endAgeSpouse}) — both editable. The projection runs to whichever spouse lives longer. When the first spouse passes, the survivor switches to <b>single</b> filing (single brackets, standard deduction, IRMAA and NIIT thresholds), keeps only the <b>larger</b> of the two Social Security benefits (the smaller check stops; no spousal add-on), and incurs Medicare premiums and out-of-pocket costs for <b>one person</b>. The shared portfolio keeps funding the same target for the survivor, and those years are marked with a &#9656; in the Income &amp; tax ledger.`:`<b>Planning horizon.</b> The planning age defaults to your life expectancy (currently ${st.endAge}) from the SSA period life table for your age and sex — editable; since mean life expectancy implies roughly a 50% chance of living longer, planning to 90+ is a common safety margin.`}</p>
-  <p><b>Social Security.</b> A career earnings record (start at 22, through your retirement age — years worked are inferred, not entered) is capped at the wage base, indexed to wage growth via SSA's Average Wage Index (factor = AWI at age 60 ÷ AWI in year), and the highest 35 indexed years are averaged into the <b>AIME</b> (Average Indexed Monthly Earnings). The <b>PIA</b> (Primary Insurance Amount — your benefit at the full retirement age of 67) applies the 2026 bend-point formula: 90% of the first $${fmt0(BEND1)}, 32% up to $${fmt0(BEND2)}, and 15% above. Claiming adjustments relative to FRA are −5⁄9% per month for the first 36 months early and −5⁄12% beyond (age 62 ≈ 70% of PIA), or +8%/yr delayed credit to age 70 (≈124%). The estimate is benchmarked against SSA's published 2026 maximum-benefit figures. The earnings records are editable under the Social Security input section — type any year's actual wages from your SSA statement for a far more accurate benefit, or reset to the modeled default. ${st.married?'You and your spouse each set <b>your own claiming age</b> (the spouse\u2019s defaults to yours until you change it), and each benefit is adjusted on that person\u2019s own age. Your spouse receives the greater of their <b>own record</b> (claimed at the spouse\u2019s age, able to earn delayed credit) or a <b>spousal benefit</b> — 50% of the higher-earner PIA, applied symmetrically so whichever spouse earned less is topped up once the higher earner files. The spousal benefit is reduced if it first becomes payable before the spouse\u2019s full retirement age of 67 (25⁄36 of 1% per month early, then 5⁄12 of 1% per month) and earns <b>no delayed-retirement credit</b>, so it never exceeds the 50% figure. Because a spousal benefit also can\u2019t be paid until you (the primary earner) have actually filed, its reduction is measured from whenever it can first begin — the later of the spouse\u2019s claim age and the spouse\u2019s age when you file — so if you claim much later than your spouse, their spousal portion simply starts (unreduced if they\u2019re past 67 by then) when you file. The Social Security tab shows the household\u2019s <b>lifetime benefits claimed</b> across the plan. If one spouse dies, the survivor keeps the <b>larger</b> of the two benefits and the smaller one stops — so household Social Security steps down to a single check.':''}</p>
+  <p><b>Social Security.</b> A career earnings record (start at 22, through your retirement age — years worked are inferred, not entered) is capped at the wage base, indexed to wage growth via SSA's Average Wage Index (factor = AWI at age 60 ÷ AWI in year), and the highest 35 indexed years are averaged into the <b>AIME</b> (Average Indexed Monthly Earnings). The <b>PIA</b> (Primary Insurance Amount — your benefit at the full retirement age of 67) applies the 2027 bend-point formula: 90% of the first $${fmt0(BEND1)}, 32% up to $${fmt0(BEND2)}, and 15% above. Claiming adjustments relative to FRA are −5⁄9% per month for the first 36 months early and −5⁄12% beyond (age 62 ≈ 70% of PIA), or +8%/yr delayed credit to age 70 (≈124%). The estimate is benchmarked against SSA's published 2027 maximum-benefit figures. The earnings records are editable under the Social Security input section — type any year's actual wages from your SSA statement for a far more accurate benefit, or reset to the modeled default. ${st.married?'You and your spouse each set <b>your own claiming age</b> (the spouse\u2019s defaults to yours until you change it), and each benefit is adjusted on that person\u2019s own age. Your spouse receives the greater of their <b>own record</b> (claimed at the spouse\u2019s age, able to earn delayed credit) or a <b>spousal benefit</b> — 50% of the higher-earner PIA, applied symmetrically so whichever spouse earned less is topped up once the higher earner files. The spousal benefit is reduced if it first becomes payable before the spouse\u2019s full retirement age of 67 (25⁄36 of 1% per month early, then 5⁄12 of 1% per month) and earns <b>no delayed-retirement credit</b>, so it never exceeds the 50% figure. Because a spousal benefit also can\u2019t be paid until you (the primary earner) have actually filed, its reduction is measured from whenever it can first begin — the later of the spouse\u2019s claim age and the spouse\u2019s age when you file — so if you claim much later than your spouse, their spousal portion simply starts (unreduced if they\u2019re past 67 by then) when you file. The Social Security tab shows the household\u2019s <b>lifetime benefits claimed</b> across the plan. If one spouse dies, the survivor keeps the <b>larger</b> of the two benefits and the smaller one stops — so household Social Security steps down to a single check.':''}</p>
   <p><b>Optimal claiming strategy.</b> Rather than defaulting to full retirement age, the model searches every claiming age from 62 to 70${st.married?' (for both spouses jointly)':''} and picks the ${st.married?'combination':'age'} that <b>maximizes total ${st.married?'household ':''}benefits in today’s dollars</b> over your planning horizon — the lifetime benefits ${st.married?'each of you collects':'you collect'}, deflated back to present purchasing power and summed across the plan. Because Social Security carries a cost-of-living adjustment equal to inflation, a later, larger check keeps its full delayed-credit premium in real terms. ${st.married?'And because the survivor inherits the <b>larger</b> of the two benefits, delaying the higher earner pays off twice — once for that earner’s own longevity and again for every survivor year, so the higher earner is usually nudged toward 70 while the lower earner may claim earlier. ':''}The exact answer depends on your ${st.married?'two life expectancies and earnings records':'life expectancy and earnings record'}; the chosen ${st.married?'strategy':'age'} and its dollar value appear in the verdict banner, and overriding ${st.married?'either age':'it'} under Advanced shows what your choice costs versus the optimum.</p>
-  <p><b>Medicare, out-of-pocket &amp; health before 65.</b> From 65, the model applies the Part B ($202.90/mo) and Part D ($34.50/mo) base premiums plus full <b>IRMAA</b> surcharges${st.married?', doubled for a couple both on Medicare':''}, grown to nominal dollars at a <b>Medicare-specific premium trend</b> (default 5.5% — Part B has risen ~4.5%/yr over 20 years and ~5.8% recently per CMS, below the broader commercial trend). IRMAA is the income-related surcharge for higher earners: the tier is set by your <b>MAGI</b> (Modified Adjusted Gross Income) from two years prior, compared against the 2026 brackets ($109k single / $218k joint and up) which are themselves <b>inflation-indexed</b> forward, so ordinary inflation alone doesn't push you into higher tiers. Hover any Medicare cell in the ledger for the exact tier and per-person breakdown. On top of premiums, the model adds <b>out-of-pocket medical</b> (cost-sharing, dental/vision/hearing and uncovered care) at every retirement age — defaulting to $5,000/person before 65 (marketplace deductibles run higher; average ~$3,800, KFF 2026) and $4,000/person on Medicare (KFF reports ~$6,460/yr total including premiums), both editable and grown at the healthcare trend. A larger Roth balance helps twice: Roth withdrawals don't count toward MAGI, so they neither add tax nor push you over an IRMAA cliff. If you hold an <b>HSA</b>, the model pays Medicare premiums and out-of-pocket medical from it tax-free first — including before 65, since an HSA covers qualified out-of-pocket costs at any age. Retiring before 65 also triggers an estimated unsubsidized <b>ACA</b> premium scaled to age (≈$1,448/mo for a 60+ adult, national average) at the healthcare trend (default 6.5%, vs ~7.5% recent individual-market trend); HSAs can't pay ACA premiums tax-free, so only those are funded from cash flow.</p>
+  <p><b>Medicare, out-of-pocket &amp; health before 65.</b> From 65, the model applies the Part B ($209.40/mo) and Part D (~$36/mo average plan) premiums plus full <b>IRMAA</b> surcharges${st.married?', doubled for a couple both on Medicare':''}, grown to nominal dollars at a <b>Medicare-specific premium trend</b> (default 5.5% — Part B has risen ~4.5%/yr over 20 years and ~5.8% recently per CMS, below the broader commercial trend). IRMAA is the income-related surcharge for higher earners: the tier is set by your <b>MAGI</b> (Modified Adjusted Gross Income) from two years prior, compared against the 2027 brackets ($112k single / $224k joint and up) which are themselves <b>inflation-indexed</b> forward, so ordinary inflation alone doesn't push you into higher tiers. Hover any Medicare cell in the ledger for the exact tier and per-person breakdown. On top of premiums, the model adds <b>out-of-pocket medical</b> (cost-sharing, dental/vision/hearing and uncovered care) at every retirement age — defaulting to $5,000/person before 65 (marketplace deductibles run higher; average ~$3,800, KFF 2026) and $4,000/person on Medicare (KFF reports ~$6,460/yr total including premiums), both editable and grown at the healthcare trend. A larger Roth balance helps twice: Roth withdrawals don't count toward MAGI, so they neither add tax nor push you over an IRMAA cliff. If you hold an <b>HSA</b>, the model pays Medicare premiums and out-of-pocket medical from it tax-free first — including before 65, since an HSA covers qualified out-of-pocket costs at any age. Retiring before 65 also triggers an estimated unsubsidized <b>ACA</b> premium scaled to age (≈$1,490/mo at age 60, a 2027 national-average estimate) at the healthcare trend (default 6.5%, vs ~7.5% recent individual-market trend); HSAs can't pay ACA premiums tax-free, so only those are funded from cash flow.</p>
   <p><b>Early-withdrawal rules.</b> The IRS 10% early-withdrawal penalty shapes how retirement accounts can be tapped before 59½, so the model adapts to your retirement age. At <b>55–59½</b> the <b>Rule of 55</b> lets you draw your former employer's 401(k) penalty-free, so withdrawals stay flexible to hit the target (rows shaded amber, §) — note that IRAs don't qualify and would need to be rolled into the 401(k) first. Retire <b>under 55</b> and penalty-free access requires <b>72(t) "substantially equal periodic payments" (SEPP)</b>: the model fixes the annual draw at an amortization-method amount (single-life expectancy, ~5%) until 59½ and routes any extra need to personal savings (rows shaded red, §). At 59½, normal flexible withdrawals resume.</p>
   <p><b>Required Minimum Distributions.</b> Under SECURE 2.0, pre-tax (Traditional) accounts must distribute a minimum each year from your <b>required-beginning age</b> — ${rmdStartAge(NOW-st.ageNow)} for you (73 if born 1951–1959, 75 if born 1960 or later); Roth accounts are exempt during the owner's lifetime. The model treats the RMD as a withdrawal floor: it divides the prior year-end balance by the IRS Uniform Lifetime Table divisor (26.5 at 73, 24.6 at 75, 20.2 at 80, 12.2 at 90…) and forces the larger amount if it exceeds your planned draw (marked ‡). Because forced distributions are taxable, any after-tax surplus is reinvested into personal savings.</p>
   <p><b>The readiness verdict — retiring now.</b> The model solves for your <b>maximum sustainable income</b>: the level that exactly lasts to your planning horizon (for a couple, the later of the two plan-to ages). <b>Green</b> if that meets or beats your target; <b>yellow</b> if it's within 10% (or savings deplete only in the final tenth of the horizon); <b>red</b> below that.</p>
-  <p><b>The readiness verdict — retiring later.</b> If your retirement age is in the future, the model first grows today's balances to that age at your expected return with <i>no</i> new contributions, then asks by bisection how large a nest egg would make your target exactly sustainable — the <b>nest egg needed</b>. The difference is the gap, and it's closed with a level annual saving (a standard future-value-of-an-annuity calculation at your return over the years remaining). The savings-plan table then fills <b>tax-advantaged retirement accounts first</b> — 401(k) to the 2026 limit, then IRA${st.married?', both doubled for a couple':''} — and routes any remainder to a <b>taxable brokerage as personal savings</b>. The verdict is <b>green</b> when the required saving fits inside those retirement-account limits, <b>yellow</b> when it also needs taxable saving on top, and <b>red</b> when it would exceed roughly 60% of your salary — a sign the target, timeline, or balances need rethinking.</p>
-  <p><b>Estate &amp; heirs.</b> Whatever remains at the final death (the last surviving spouse) passes to heirs, and the model estimates two layers of tax. <b>Federal estate tax</b> applies to the gross estate — all accounts at face value — above the exemption, which the One Big Beautiful Bill Act set at <b>$15 million per person from 2026</b> (a couple gets roughly twice that through portability of the first spouse's unused exclusion), inflation-indexed to the year of death; anything above is taxed at the top <b>40%</b> rate, and it's flagged in the verdict banner up top when it bites. Then heirs face <b>income tax</b> as they take the money: an inherited <b>Traditional IRA/401(k)</b> must be emptied within 10 years and is taxed as ordinary income; a non-spouse's inherited <b>HSA</b> is immediately taxable in full. Both are estimated at an assumed <b>22%</b> heir bracket. An inherited <b>Roth</b> comes out tax-free, and the <b>taxable brokerage</b> gets a <b>stepped-up cost basis</b> at death, wiping out the built-in capital-gains tax. The Accounts tab shows the full breakdown. (State estate/inheritance taxes and the income-in-respect-of-a-decedent deduction for estate tax paid are not modeled.)</p>
+  <p><b>The readiness verdict — retiring later.</b> If your retirement age is in the future, the model first grows today's balances to that age at your expected return with <i>no</i> new contributions, then asks by bisection how large a nest egg would make your target exactly sustainable — the <b>nest egg needed</b>. The difference is the gap, and it's closed with a level annual saving (a standard future-value-of-an-annuity calculation at your return over the years remaining). The savings-plan table then fills <b>tax-advantaged retirement accounts first</b> — 401(k) to the 2027 limit, then IRA${st.married?', both doubled for a couple':''} — and routes any remainder to a <b>taxable brokerage as personal savings</b>. The verdict is <b>green</b> when the required saving fits inside those retirement-account limits, <b>yellow</b> when it also needs taxable saving on top, and <b>red</b> when it would exceed roughly 60% of your salary — a sign the target, timeline, or balances need rethinking.</p>
+  <p><b>Estate &amp; heirs.</b> Whatever remains at the final death (the last surviving spouse) passes to heirs, and the model estimates two layers of tax. <b>Federal estate tax</b> applies to the gross estate — all accounts at face value — above the exemption, which the One Big Beautiful Bill Act set at <b>$15 million per person from 2026</b> ($15.48 million in 2027) (a couple gets roughly twice that through portability of the first spouse's unused exclusion), inflation-indexed to the year of death; anything above is taxed at the top <b>40%</b> rate, and it's flagged in the verdict banner up top when it bites. Then heirs face <b>income tax</b> as they take the money: an inherited <b>Traditional IRA/401(k)</b> must be emptied within 10 years and is taxed as ordinary income; a non-spouse's inherited <b>HSA</b> is immediately taxable in full. Both are estimated at an assumed <b>22%</b> heir bracket. An inherited <b>Roth</b> comes out tax-free, and the <b>taxable brokerage</b> gets a <b>stepped-up cost basis</b> at death, wiping out the built-in capital-gains tax. The Accounts tab shows the full breakdown. (State estate/inheritance taxes and the income-in-respect-of-a-decedent deduction for estate tax paid are not modeled.)</p>
   <p><b>Assumption presets.</b> One control at the top sets the economic and longevity assumptions together: <b>Conservative</b> (4.5% return, 3.5% inflation, 7.5% / 6.5% healthcare and Medicare-premium trends, higher out-of-pocket, and a planning age at roughly the <b>90th percentile of survival</b> — the age only ~10% of people your age and sex live beyond), <b>Average</b> (6% return, 2.5% inflation, 6.5% / 5.5% trends, mean life expectancy — the standard defaults), and <b>Lenient</b> (7.5% return, 2% inflation, lower trends and out-of-pocket, mean life expectancy). Conservative is a stress test; lenient is optimistic. A preset simply fills the relevant fields — you can still override any of them individually afterward. The 90th-percentile survival ages come from the CDC/NCHS 2022 U.S. period life table (the number-surviving column).</p>
   <p><b>What isn't modeled.</b> Tax credits, the 25% missed-RMD excise penalty, the joint-life RMD table for a much-younger spouse, Medicare Advantage, the Part D late-enrollment penalty and IRMAA appeals (Form SSA-44), and future tax-law changes (other than the senior deduction's scheduled 2028 sunset) are all out of scope. On the state side, local and county income taxes, tax-benefit recapture, and credit-based deductions are excluded; income-tested retirement exclusions (e.g. New Jersey, Connecticut) are approximated as simple income cliffs; and a handful of states' capital-gains and senior-specific breaks are simplified — so state figures are solid estimates rather than line-by-line returns.</p>
-  <p class="src">Sources: IRS Notice 2025-67 (2026 contribution limits &amp; tax brackets) and the OBBBA-adjusted 2025 standard deduction, bonus senior deduction, and $15M estate-tax exemption (40% top rate); CMS 2026 Medicare Part A &amp; B premiums and IRMAA tiers; SSA — wage base, Average Wage Index, 2026 bend points and maximum-benefit figures, the Uniform Lifetime &amp; single-life tables, and the 2022 period life table (2025 Trustees Report) for life expectancy, with CDC/NCHS 2022 U.S. life-table survivorship for the conservative preset's 90th-percentile longevity; IRS 72(t) guidance; Tax Foundation, <i>State Individual Income Tax Rates and Brackets, 2025</i> (state rates, brackets &amp; standard deductions for all 50 states and DC), with California FTB 2025 brackets and state departments of revenue for retirement-income exclusions and capital-gains treatment; KFF / MoneyGeek / PwC (2026 ACA premiums &amp; medical cost trend). A hypothetical, educational model — not financial advice.</p>`;
+  <p class="src">Sources: IRS Notice 2026-66 (2027 contribution limits) and Rev. Proc. 2026-35 (2027 tax brackets, standard deduction, and the $15.48M estate-tax exemption, 40% top rate), with the OBBBA bonus senior deduction; CMS 2027 Medicare Part B premium, Part D figures and IRMAA tiers; SSA — wage base, Average Wage Index (2025: $72,800.33), 2027 bend points and maximum-benefit figures, the Uniform Lifetime &amp; single-life tables, and the 2022 period life table (2025 Trustees Report) for life expectancy, with CDC/NCHS 2022 U.S. life-table survivorship for the conservative preset's 90th-percentile longevity; IRS 72(t) guidance; Tax Foundation, <i>State Individual Income Tax Rates and Brackets, 2025</i> (state rates, brackets &amp; standard deductions for all 50 states and DC), with California FTB 2025 brackets and state departments of revenue for retirement-income exclusions and capital-gains treatment; KFF / MoneyGeek / PwC (ACA premiums, with a 2027 estimate, &amp; medical cost trend). A hypothetical, educational model — not financial advice.</p>`;
 }
 
 /* ============================ CSV ============================ */
