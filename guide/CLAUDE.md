@@ -175,7 +175,7 @@ Every chapter body follows this exact order. Edit the block you need; leave the 
 
 ## Conventions & guardrails
 
-- **2027 plan-year** figures throughout. Exceptions: the HECM lending limit stays at the 2026 value until HUD publishes 2027, and App F describes the calculator, which still runs on 2026 figures. Every page ends with the standard `.disclaimer` (educational, confirm current-year numbers, not personal advice). Keep it when editing.
+- **2027 plan-year** figures throughout. Exceptions: the HECM lending limit stays at the 2026 value until HUD publishes 2027, and the calculator keeps 2025 state income-tax tables (Tax Foundation) until the 2026/2027 tables are refreshed. The calculator (`retirement_model.html`, `NOW = 2027`) uses the same 2027 federal figures as App B. Every page ends with the standard `.disclaimer` (educational, confirm current-year numbers, not personal advice). Keep it when editing.
 - Numbers are US-formatted with `.mono`; tables always inside `.tablewrap`.
 - External links: `target="_blank" rel="noopener"`. Internal links: relative, no protocol.
 - Tone: second person, plain language, one worked example per chapter minimum. Follow the *Writing standard* above.
