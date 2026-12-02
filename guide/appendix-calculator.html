@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appendix F. Using the Calculator — Retirement</title>
-<meta name="description" content="A field manual for the drawdown calculator — what every input and output means, and which chapter explains each part.">
+<meta name="description" content="A user manual for the drawdown calculator: what every input and output means, how to compare scenarios, and which chapter explains each part.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,23 +17,23 @@
 <p class="eyebrow">Reference · Appendix F</p>
 <h1>Using the Calculator</h1>
 <aside class="summary"><h2>The idea</h2><ul>
-<li>The <a href="../retirement_model.html">drawdown calculator</a> works backwards from the way real retirement feels: you name a <strong>target income</strong> you want to spend each year, and it projects whether your accounts, Social Security, and other income can fund it — net of tax, Medicare, and medical costs — all the way to your planning age.</li>
-<li>It's a <strong>seven-step wizard</strong> (about two minutes) followed by a <strong>three-part results view</strong>: a plain-language verdict, the full year-by-year projection, and a save/download step.</li>
-<li>This appendix is the field manual: what every input asks for, what every output number means, and — in the last table — <strong>which chapter explains each part</strong> in depth.</li>
-<li>Everything runs in your browser; nothing is uploaded or saved. Use <strong>Export scenario</strong> to keep a copy. For the math under the hood, see <a href="../how_the_model_works.html" target="_blank" rel="noopener">How the model works</a>.</li>
+<li>The <a href="../retirement_model.html">drawdown calculator</a> starts from how retirement actually feels. You name a <strong>target income</strong> you want to spend each year. It then projects whether your accounts, Social Security, and other income can pay for it to your planning age. It counts tax, Medicare, and medical costs.</li>
+<li>It is a <strong>seven-step wizard</strong> (about two minutes), followed by a <strong>three-part results view</strong>: a plain-language verdict, the full year-by-year projection, and a save/download step.</li>
+<li>This appendix is the user manual. It explains what every input asks for and what every output number means. The last table shows <strong>which chapter explains each part</strong> in depth.</li>
+<li>Everything runs in your browser. Nothing is uploaded or saved. Use <strong>Export scenario</strong> to keep a copy. For the math behind it, see <a href="../how_the_model_works.html" target="_blank" rel="noopener">How the model works</a>.</li>
 </ul></aside>
 <article>
 
-<p>Open the tool and you'll answer seven short questions, one screen at a time, then land on your results. You can revisit any answer at any point with the <strong>← Edit my answers</strong> button, and results recompute instantly. Read this alongside the calculator — every <em>bold label</em> below is a control you'll see on screen.</p>
+<p>Open the tool and answer seven short questions, one screen at a time. Your results then appear. You can change any answer at any time with the <strong>← Edit my answers</strong> button, and the results update at once. Read this next to the calculator. Every <em>bold label</em> below is a control you will see on screen.</p>
 
 <h2>Part 1 · The seven inputs</h2>
-<p>The wizard steps are numbered across the top. Here's what each one asks and what to type.</p>
+<p>The wizard steps are numbered across the top. Here is what each one asks and what to enter.</p>
 
 <div class="tablewrap"><table>
 <thead><tr><th style="width:8.5rem">Step</th><th>Field — what it means</th><th style="width:4.5rem">Chapters</th></tr></thead>
 <tbody>
 <tr><td><strong>1 · Income</strong></td><td><strong>Target annual income</strong> — the amount you want to spend each year in retirement, in <em>today's dollars</em>, <em>after</em> federal &amp; state tax, Medicare, and health costs. This is the number the whole model tries to deliver. A common rule of thumb is 70–85% of what you spend now.</td><td><a href="the-4-percent-rule.html">7</a>, <a href="inflation.html">9</a></td></tr>
-<tr><td><strong>2 · Retire age</strong></td><td><strong>Retirement age</strong> — when you stop working and start drawing. If it's your current age, the model checks whether you can retire <em>now</em>; if later, it computes how much more to save. This age also triggers the early-access rules: 55–59½ unlocks the Rule of 55, under 55 switches to a 72(t)/SEPP schedule.</td><td><a href="rule-72t-sepp.html">24</a>, <a href="rule-of-55.html">25</a>, <a href="health-insurance-before-medicare.html">27</a></td></tr>
+<tr><td><strong>2 · Retire age</strong></td><td><strong>Retirement age</strong> — when you stop working and start drawing. If it's your current age, the model checks whether you can retire <em>now</em>; if later, it computes how much more to save. This age also triggers the early-access rules: 55–59½ opens the Rule of 55, under 55 switches to a 72(t)/SEPP schedule.</td><td><a href="rule-72t-sepp.html">24</a>, <a href="rule-of-55.html">25</a>, <a href="health-insurance-before-medicare.html">27</a></td></tr>
 <tr><td><strong>3 · About you</strong></td><td><strong>Your age now</strong> sets your birth year, RMD start, and Social Security timing. <strong>Spouse age now</strong> — fill it in to switch the whole model to <em>married filing jointly</em> (taxes, Medicare, and Social Security all adjust); leave blank if single.</td><td><a href="social-security-basics.html">5</a>, <a href="claiming-social-security.html">14</a></td></tr>
 <tr><td><strong>4 · Savings</strong></td><td>Your balances today, tracked in five buckets because each is taxed differently on the way out: <strong>Pre-tax retirement</strong> (401k / Traditional IRA — ordinary income, RMDs apply), <strong>Roth retirement</strong> (tax-free, no RMDs), <strong>Personal savings — principal</strong> (already taxed, spendable tax-free), <strong>Personal savings — unrealized capital gains</strong> (taxed at long-term rates as you sell), and <strong>HSA</strong> (pays medical costs tax-free). Leave anything you don't have blank.</td><td><a href="employer-plans-401k.html">1</a>–<a href="hsa.html">4</a>, <a href="personal-savings.html">6</a></td></tr>
 <tr><td><strong>5 · Other income</strong></td><td><strong>Other taxable income (per year)</strong> — pensions, annuity payouts, rental or part-time income, dividends; anything beyond Social Security and your accounts. <strong>…of which qualified dividends / LTCG</strong> — the slice taxed at preferential rates (the rest is ordinary income). The model spends this income <em>before</em> touching your portfolio.</td><td><a href="pensions.html">15</a>, <a href="annuities.html">16</a>, <a href="home-equity.html">17</a></td></tr>
@@ -44,17 +44,17 @@
 
 <div class="formula">
 <h3>The one number that matters most</h3>
-<p style="margin:.1rem 0 .6rem"><strong>Target annual income</strong> (Step 1) is spendable, after-tax, in today's dollars. Everything the model does is in service of it:</p>
+<p style="margin:.1rem 0 .6rem"><strong>Target annual income</strong> (Step 1) is spendable, after-tax income in today's dollars. Everything the model does serves this number:</p>
 <div class="frow">it grows your target by inflation each year, then <strong>funds it from a waterfall</strong> — other income &amp; Social Security first, then a retirement-account draw sized to hit the target, then savings</div>
 <div class="frow">it layers on federal &amp; state tax, Medicare/IRMAA, and out-of-pocket medical — the draw is solved so what's <em>left</em> equals your target</div>
-<p class="fnote">So if you enter <strong>$90,000</strong>, the model finds whatever gross withdrawal nets you $90,000 to spend — which is why the <strong>Ret. draw</strong> in the tables is always larger than your target. Full mechanics in <a href="../how_the_model_works.html" target="_blank" rel="noopener">How the model works</a>.</p>
+<p class="fnote">So if you enter <strong>$90,000</strong>, the model finds the gross withdrawal that leaves you $90,000 to spend. That is why the <strong>Ret. draw</strong> in the tables is always larger than your target. The full method is in <a href="../how_the_model_works.html" target="_blank" rel="noopener">How the model works</a>.</p>
 </div>
 
 <h2>Part 2 · Reading your results</h2>
-<p>Results open on the <strong>Summary</strong> screen — the verdict — with two more screens behind it (<strong>Full details</strong> and <strong>Save / download</strong>). Start with the verdict, then dig into the tabs.</p>
+<p>Results open on the <strong>Summary</strong> screen, which gives the verdict. Two more screens follow: <strong>Full details</strong> and <strong>Save / download</strong>. Start with the verdict, then look at the tabs.</p>
 
 <h3 style="font-family:'Fraunces',serif;font-size:1.15rem;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:1.6rem 0 .4rem">The verdict banner</h3>
-<p>A colored banner grades your plan — <strong style="color:var(--green)">green</strong> (on track), <strong style="color:var(--brass)">yellow</strong> (close — within ~10%), or <strong style="color:var(--red)">red</strong> (short) — and states the one-line reason. Below it sit the numbers that back the grade:</p>
+<p>A colored banner grades your plan — <strong style="color:var(--green)">green</strong> (on track), <strong style="color:var(--brass)">yellow</strong> (close — within ~10%), or <strong style="color:var(--red)">red</strong> (short). It also states the reason in one line. Below it are the numbers behind the grade:</p>
 <div class="tablewrap"><table>
 <thead><tr><th style="width:12rem">Tile / callout</th><th>What it tells you</th></tr></thead>
 <tbody>
@@ -69,7 +69,7 @@
 </table></div>
 
 <h3 style="font-family:'Fraunces',serif;font-size:1.15rem;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:1.8rem 0 .4rem">The three detail tabs</h3>
-<p>On the <strong>Full details</strong> screen, three tabs hold the full projection. Each opens with summary tiles, then a year-by-year table (downloadable as CSV).</p>
+<p>On the <strong>Full details</strong> screen, three tabs hold the full projection. Each starts with summary tiles, then a year-by-year table that you can download as CSV.</p>
 
 <div class="tablewrap"><table>
 <thead><tr><th style="width:11rem">Tab</th><th>Key tiles &amp; columns — and how to read them</th><th style="width:4.5rem">Chapters</th></tr></thead>
@@ -81,7 +81,7 @@
 </table></div>
 
 <h2>Part 3 · Advanced — override the optimized strategy</h2>
-<p>By default the model <em>auto-optimizes</em> your Social Security claiming ages, tax strategy, and withdrawal order. On the <strong>Full details</strong> screen, expand <strong>Advanced</strong> to review or override any of it. Four panels:</p>
+<p>By default, the model <em>optimizes</em> your Social Security claiming ages, tax strategy, and withdrawal order. On the <strong>Full details</strong> screen, open <strong>Advanced</strong> to review or change any of it. There are four panels:</p>
 <div class="tablewrap"><table>
 <thead><tr><th style="width:11rem">Panel</th><th>What you can change</th><th style="width:4.5rem">Chapters</th></tr></thead>
 <tbody>
@@ -93,13 +93,13 @@
 </table></div>
 
 <div class="modelit"><h2>How to run a scenario comparison</h2>
-<p>The tool's real power is <em>comparison</em>. The pattern is always the same: run your base plan, change <strong>one</strong> input, and watch a specific number move. Try:</p>
+<p>The tool is most useful for <em>comparison</em>. The method is always the same. Run your base plan, change <strong>one</strong> input, and watch one specific number change. Try these:</p>
 <p><b>Timing —</b> change <strong>Retirement age</strong> (Step 2) and watch the <strong>savings depleted</strong> age and stress <strong>success rate</strong>. <b>Taxes —</b> flip <strong>Advanced &rsaquo; Tax strategy</strong> between Off and the optimized combo and compare the <strong>Lifetime federal+state tax</strong> tile. <b>Risk —</b> raise <strong>Return volatility</strong> (Step 7) and read the stress test. <b>Legacy —</b> ladder <strong>Roth conversions</strong> and watch the <strong>Pre-tax bal</strong> column and <strong>Net to heirs</strong> shrink the future tax bill.</p>
-<p>Use <strong>Export scenario</strong> on the last screen to save each run, then re-import to compare side by side.</p>
+<p>Use <strong>Export scenario</strong> on the last screen to save each run. Then import the runs again to compare them side by side.</p>
 <p class="tool-link"><a href="../retirement_model.html" target="_blank" rel="noopener">Open the calculator &rarr;</a></p></div>
 
 <h2>Part 4 · Which chapter explains which part</h2>
-<p>Every part of the calculator has a chapter behind it. Use this as the two-way index — from a control you're unsure about to the chapter that explains it, and from a chapter to the place you can model it.</p>
+<p>Every part of the calculator has a chapter behind it. Use this table as an index in both directions. Go from a control you are unsure about to the chapter that explains it. Or go from a chapter to the place where you can model it.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>If you want to understand…</th><th>…read</th></tr></thead>
 <tbody>
@@ -123,7 +123,7 @@
 </tbody>
 </table></div>
 
-<p class="disclaimer">This appendix describes the calculator as of the 2026 plan year; controls and defaults may change as the tool is updated. The model is a hypothetical, educational projection — not personalized financial, tax, or legal advice. For the full methodology and assumptions, see <a href="../how_the_model_works.html" target="_blank" rel="noopener">How the model works</a>.</p>
+<p class="disclaimer">This appendix describes the calculator as of the 2026 plan year. Controls and defaults may change as the tool is updated. The model is a hypothetical, educational projection. It is not personal financial, tax, or legal advice. For the full method and assumptions, see <a href="../how_the_model_works.html" target="_blank" rel="noopener">How the model works</a>.</p>
 </article>
 <section class="references"><h2>References &amp; sources</h2><ol><li><a href="../retirement_model.html" target="_blank" rel="noopener">The Retirement Drawdown — the calculator itself</a></li>
 <li><a href="../how_the_model_works.html" target="_blank" rel="noopener">How the model works — full methodology, FAQ &amp; glossary</a></li></ol></section>
