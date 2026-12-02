@@ -10,7 +10,7 @@ Update the **Summary** below whenever we learn something durable — keep it sho
 - **Source of truth is the HTML, not the old Markdown.** The live guide is `intro.html`, `foundations1-3.html`, `chapter1-28.html`, `putting-it-together.html`, `appendix-*.html`, `glossary.html`, `index.html`. The `.md` files (`00_index.md`, `ch01-14.md`) are **stale legacy** — ignore/don't sync them.
 - **Every page shares one skeleton:** identical `<head>` (fonts + `style.css`), identical `.topbar`/`.topnav`, then `main` → `.eyebrow` → `h1` → content blocks → `.references` → `.pager`. To edit a chapter you only touch the middle. See *Chapter anatomy*.
 - **Four things live in exactly one place — edit there first, then reconcile inline quotes:**
-  - **2026 numbers/limits/thresholds → Appendix B** (`appendix-numbers.html`). Each row is chapter-tagged.
+  - **2027 numbers/limits/thresholds → Appendix B** (`appendix-numbers.html`). Each row is chapter-tagged.
   - **Ages / deadlines / clocks → Appendix A** (`appendix-ages.html`).
   - **Calculator control ↔ chapter mapping → Appendix F** (`appendix-calculator.html`, Part 4). "Model it" callouts must use the exact bold control names from App F.
   - Also: tax brackets → **App C**, per-account tax treatment → **App D**, IRS life tables → **App E**, **which investment goes in which account (asset location) → App G**, term definitions → **glossary.html**.
@@ -103,8 +103,8 @@ The whole guide was rewritten to one standard: about 80% of **ASD-STE100 Simplif
 | `where-youll-live.html` | 31 | Where You'll Live: Aging in Place, Downsizing, CCRCs | V |
 | `handing-over-the-reins.html` | 32 | Handing Over the Reins: Directives, Simplification, Legacy | V |
 | `appendix-ages.html` | A | Key Ages & Deadlines | Reference |
-| `appendix-numbers.html` | B | Key Numbers (2026) | Reference |
-| `appendix-tax-tables.html` | C | Federal Tax Tables (2026) | Reference |
+| `appendix-numbers.html` | B | Key Numbers (2027) | Reference |
+| `appendix-tax-tables.html` | C | Federal Tax Tables (2027) | Reference |
 | `appendix-tax-treatment.html` | D | Tax Treatment by Account Type | Reference |
 | `appendix-life-tables.html` | E | Life Expectancy Tables (RMDs/SEPP) | Reference |
 | `appendix-calculator.html` | F | Using the Calculator | Reference |
@@ -152,7 +152,7 @@ Every chapter body follows this exact order. Edit the block you need; leave the 
 
 ## Common edit playbooks
 
-**Change a 2026 number (limit/threshold):**
+**Change a 2027 number (limit/threshold):**
 1. Edit the row in `appendix-numbers.html` (App B).
 2. `grep` the old figure across `chapter*.html` + `foundations*.html` for inline quotes; update each.
 3. Re-check any `.example` worked calc that *computes on* the number (totals, percentages).
@@ -175,7 +175,7 @@ Every chapter body follows this exact order. Edit the block you need; leave the 
 
 ## Conventions & guardrails
 
-- **2026 plan-year** figures throughout; every page ends with the standard `.disclaimer` (educational, reconfirm current-year numbers, not personalized advice). Keep it when editing.
+- **2027 plan-year** figures throughout. Exceptions: the HECM lending limit stays at the 2026 value until HUD publishes 2027, and App F describes the calculator, which still runs on 2026 figures. Every page ends with the standard `.disclaimer` (educational, confirm current-year numbers, not personal advice). Keep it when editing.
 - Numbers are US-formatted with `.mono`; tables always inside `.tablewrap`.
 - External links: `target="_blank" rel="noopener"`. Internal links: relative, no protocol.
 - Tone: second person, plain language, one worked example per chapter minimum. Follow the *Writing standard* above.
