@@ -7,6 +7,7 @@ Update the **Summary** below whenever we learn something durable — keep it sho
 
 ## Summary (read this first)
 
+- **Brand and framing (Dec 2026): "Financial Freedom", with the *freedom date* as its core idea.** The guide, calculator, methodology page, and slides are branded **Financial Freedom**, not "Retirement". Use "freedom date" (lowercase in prose) wherever the plan means the date or age work stops, in place of "retirement date"; the calculator's Step 2 control is **Freedom date** and its tile is **Portfolio at freedom date**. Your *freedom date* is the first year your savings and income can pay for the life you want, so work becomes a choice. Retirement is one use of that freedom. Part names: I · **Building Freedom** (Accumulation), II · **Living on Your Savings** (Decumulation), III · **Early Freedom** (Access); IV and V are unchanged. Keep legal and technical terms as they are (retirement account, full retirement age, Rule of 55, the CSV import/export field label "Retirement age"). File names and URLs (`retirement_model.html`, the `nachi.short.gy/retirement_*` short links) did not change, so no link breaks. The CSV export header stays "The Retirement Drawdown — scenario export" for file compatibility.
 - **Source of truth is the HTML, not the old Markdown.** The live guide is `intro.html`, `foundations1-3.html`, `chapter1-28.html`, `putting-it-together.html`, `appendix-*.html`, `glossary.html`, `index.html`. The `.md` files (`00_index.md`, `ch01-14.md`) are **stale legacy** — ignore/don't sync them.
 - **Every page shares one skeleton:** identical `<head>` (fonts + `style.css`), identical `.topbar`/`.topnav`, then `main` → `.eyebrow` → `h1` → content blocks → `.references` → `.pager`. To edit a chapter you only touch the middle. See *Chapter anatomy*.
 - **Four things live in exactly one place — edit there first, then reconcile inline quotes:**
@@ -64,7 +65,7 @@ The whole guide was rewritten to one standard: about 80% of **ASD-STE100 Simplif
 
 | File | # | Title | Part |
 |---|---|---|---|
-| `intro.html` | 0 | Retirement Is Three Problems, Not One | Start here |
+| `intro.html` | 0 | Financial Freedom Is Three Problems, Not One | Start here |
 | `how-much-to-save.html` | F1 | How Much to Save — and the Discipline | Foundations |
 | `paying-off-the-mortgage.html` | F2 | Should You Pay Off the Mortgage? | Foundations |
 | `where-to-invest.html` | F3 | Where to Invest: Diversification, Cost, Time | Foundations |
@@ -121,7 +122,7 @@ Site-root files referenced from the guide: `../retirement_model.html` (the calcu
 
 Every chapter body follows this exact order. Edit the block you need; leave the rest.
 
-1. `<p class="eyebrow">Part II · Retirement Income — Decumulation · Chapter 7</p>` — part/phase/number.
+1. `<p class="eyebrow">Part II · Living on Your Savings — Decumulation · Chapter 7</p>` — part/phase/number.
 2. `<h1>` — chapter title (matches the file map).
 3. `<aside class="summary"><h2>Summary</h2><ul>…</ul></aside>` — 4-6 bullets. (Appendices use `<h2>The idea</h2>`.) Cross-refs to other chapters go in a `<p class="xref">` inside, or inline `<a href="chapterNN.html">`.
 4. `<article>` — the **Details**. Paragraphs lead with `<p><strong>Bolded lead-in.</strong> …</p>`. Contains at least one **worked example** `<div class="example">` (label + `<h3>` + table with right-aligned `td.n` numbers + a `<p class="ex-total">` takeaway). Foundations chapters instead use `<div class="mythfact">` (myth/fact cards).
@@ -130,7 +131,7 @@ Every chapter body follows this exact order. Edit the block you need; leave the 
 7. `<section class="references"><h2>References &amp; sources</h2><ol>…</ol></section>` — external links, all `target="_blank" rel="noopener"`.
 8. `<nav class="pager">` — `.prev` and `.next` with `.dir` + `.ttl`; titles must match the neighbor chapters.
 
-`<head>` conventions: `<title>Ch N. Title — Retirement</title>`; `<meta name="description">` = the same one-liner used in that chapter's `.ch-card .d` on `index.html` (keep them in sync).
+`<head>` conventions: `<title>Ch N. Title — Financial Freedom</title>`; `<meta name="description">` = the same one-liner used in that chapter's `.ch-card .d` on `index.html` (keep them in sync).
 
 ---
 
